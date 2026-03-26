@@ -67,7 +67,7 @@ const canonicalUrl = new URL(canonicalPath, siteConfig.site).toString();
 
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
-  <body class="min-h-screen">
+  <body class="min-h-screen" data-contact-email={siteConfig.email}>
     <a
       href="#main-content"
       class="fixed left-2 top-2 z-[100] -translate-y-20 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-base transition-transform focus:translate-y-0"
@@ -75,6 +75,9 @@ const canonicalUrl = new URL(canonicalPath, siteConfig.site).toString();
       {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>
     <slot />
+    <div id="copy-email-toast" class="copy-toast" role="status" aria-live="polite">
+      correo copiado
+    </div>
     <script>
       const revealObserver = new IntersectionObserver(
         (entries) => {
@@ -88,6 +91,45 @@ const canonicalUrl = new URL(canonicalPath, siteConfig.site).toString();
         { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
       );
       document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const emailToCopy = document.body.dataset.contactEmail || '';
+      const toast = document.getElementById('copy-email-toast');
+      let toastTimeout;
+
+      const showCopyToast = () => {
+        if (!toast) return;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimeout);
+        toastTimeout = window.setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1800);
+      };
+
+      const copyEmail = async (value) => {
+        const normalizedValue = value?.replace('mailto:', '') || emailToCopy;
+        try {
+          await navigator.clipboard.writeText(normalizedValue);
+          showCopyToast();
+        } catch {
+          const textArea = document.createElement('textarea');
+          textArea.value = normalizedValue;
+          textArea.style.position = 'fixed';
+          textArea.style.opacity = '0';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          showCopyToast();
+        }
+      };
+
+      document.querySelectorAll('[data-copy-email]').forEach((el) => {
+        el.addEventListener('click', async (event) => {
+          event.preventDefault();
+          await copyEmail(el.dataset.copyValue);
+        });
+      });
     </script>
   </body>
 </html>
