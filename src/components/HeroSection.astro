@@ -45,9 +45,14 @@ const t = content[locale].hero;
       >
         {t.primaryCta.label}
       </a>
-      <a href={t.secondaryCta.href} class="btn-outline-cta">
+      <button
+        type="button"
+        class="btn-outline-cta"
+        data-copy-email
+        data-copy-value={t.secondaryCta.href}
+      >
         {t.secondaryCta.label}
-      </a>
+      </button>
     </div>
   </div>
 </section>

@@ -93,3 +93,26 @@ body {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(10, 10, 15, 0.92);
+  border: 1px solid rgba(0, 255, 200, 0.4);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 120;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

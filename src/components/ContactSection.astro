@@ -24,9 +24,14 @@ const t = content[locale].contact;
       >
         {t.primaryCta.label}
       </a>
-      <a href={t.secondaryCta.href} class="btn-outline-cta">
+      <button
+        type="button"
+        class="btn-outline-cta"
+        data-copy-email
+        data-copy-value={t.secondaryCta.href}
+      >
         {t.secondaryCta.label}
-      </a>
+      </button>
     </div>
 
     <div class="reveal reveal-d3 flex items-center justify-center gap-6">
@@ -52,15 +57,17 @@ const t = content[locale].contact;
           <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-.857 17.571c-3.078 0-5.571-2.493-5.571-5.571s2.493-5.571 5.571-5.571c1.714 0 3.257.786 4.286 2.014l-2.143 1.629A2.78 2.78 0 0 0 11.143 9.2c-1.543 0-2.8 1.257-2.8 2.8s1.257 2.8 2.8 2.8a2.78 2.78 0 0 0 2.143-.871l2.143 1.628a5.544 5.544 0 0 1-4.286 2.014zm6.428-3.857h-1.714v1.715h-1.143v-1.715h-1.714v-1.143h1.714v-1.714h1.143v1.714h1.714v1.143z"/>
         </svg>
       </a>
-      <a
-        href={`mailto:${siteConfig.email}`}
-        class="rounded-lg p-2 text-white/40 transition-colors hover:text-primary"
+      <button
+        type="button"
+        class="rounded-lg border-0 bg-transparent p-2 text-white/40 transition-colors hover:text-primary"
         aria-label="Email"
+        data-copy-email
+        data-copy-value={`mailto:${siteConfig.email}`}
       >
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
         </svg>
-      </a>
+      </button>
     </div>
   </div>
 </section>
