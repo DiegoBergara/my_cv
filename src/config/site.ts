@@ -82,7 +82,7 @@ export const content: Record<Locale, LocaleContent> = {
       subtitle:
         'Construyo soluciones complejas con ingeniería + AI para impacto real. Ingeniero en Informática y Full Stack Developer Senior — diseño y ejecuto productos y plataformas robustas que conectan negocio, desarrollo y operación.',
       primaryCta: { label: 'Agendar reunión', href: siteConfig.calendly },
-      secondaryCta: { label: `Contactar por email: ${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
+      secondaryCta: { label: `${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
     },
     about: {
       title: 'Perfil profesional',
@@ -194,7 +194,7 @@ export const content: Record<Locale, LocaleContent> = {
       subtitle:
         '¿Tenés un proyecto en mente o buscás un perfil técnico senior? Agendá una reunión o escribime directamente.',
       primaryCta: { label: 'Agendar reunión', href: siteConfig.calendly },
-      secondaryCta: { label: `Enviar email: ${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
+      secondaryCta: { label: `${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
     },
   },
   en: {
@@ -219,7 +219,7 @@ export const content: Record<Locale, LocaleContent> = {
       subtitle:
         'I build complex solutions with engineering + AI for real-world impact. Computer Engineer and Senior Full Stack Developer — I design and execute robust products and platforms that connect business, development, and operations.',
       primaryCta: { label: 'Schedule a meeting', href: siteConfig.calendly },
-      secondaryCta: { label: `Email me: ${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
+      secondaryCta: { label: `${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
     },
     about: {
       title: 'Professional profile',
@@ -331,7 +331,7 @@ export const content: Record<Locale, LocaleContent> = {
       subtitle:
         'Do you have a project in mind or are you looking for a senior technical profile? Schedule a meeting or contact me directly.',
       primaryCta: { label: 'Schedule a meeting', href: siteConfig.calendly },
-      secondaryCta: { label: `Send email: ${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
+      secondaryCta: { label: `${siteConfig.email}`, href: `mailto:${siteConfig.email}` },
     },
   },
 };
